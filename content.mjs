@@ -90,7 +90,7 @@ export const projects = [
       summary: 'A clean, fast player for your own M3U and Xtream playlists on iPhone, iPad and Apple TV. Collects no data.',
       tagline: 'Your playlists, on the big screen.',
       intro: 'fTV is a media player that lets you watch your own M3U and Xtream playlists on iPhone, iPad and Apple TV with a simple, fast interface.',
-      availability: 'On the App Store for iPhone, iPad and Mac. Apple TV version coming soon. Try it free for 7 days, then pay once if you like it.',
+      availability: 'On the App Store for iPhone, iPad, Mac and Apple TV. Try it free for 7 days, then pay once if you like it.',
       features: [
         ['iPhone, iPad and Apple TV', 'One app, on all your devices.'],
         ['Picture in Picture and AirPlay', 'Keep watching while you do other things, or send the stream to the big screen.'],
@@ -107,7 +107,7 @@ export const projects = [
       summary: 'Kendi M3U ve Xtream listelerin için iPhone, iPad ve Apple TV’de sade ve hızlı bir oynatıcı. Veri toplamaz.',
       tagline: 'Listeleriniz, büyük ekranda.',
       intro: "fTV, kendi M3U ve Xtream oynatma listelerinizi iPhone, iPad ve Apple TV'de sade ve hızlı bir arayüzle izlemenizi sağlayan bir medya oynatıcıdır.",
-      availability: "iPhone, iPad ve Mac için App Store'da. Apple TV sürümü çok yakında. 7 gün ücretsiz dene, beğenirsen tek seferlik öde.",
+      availability: "iPhone, iPad, Mac ve Apple TV için App Store'da. 7 gün ücretsiz dene, beğenirsen tek seferlik öde.",
       features: [
         ['iPhone, iPad ve Apple TV', 'Tek uygulama, tüm cihazlarınızda.'],
         ['Picture in Picture ve AirPlay', 'Başka işler yaparken izlemeye devam edin, yayını büyük ekrana gönderin.'],
