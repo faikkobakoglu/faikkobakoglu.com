@@ -12,6 +12,7 @@ const langs = ['en', 'tr'];
 const live = projects.filter((p) => p.published);
 
 // ---------- yardımcılar ----------
+const nameOf = (lang) => (lang === 'en' ? site.nameEn : site.name);
 const url = (lang, path) => `${ui[lang].prefix}${path}`;
 const other = (lang) => (lang === 'en' ? 'tr' : 'en');
 
@@ -24,7 +25,7 @@ function write(path, html) {
 function layout({ lang, path, title, description, body }) {
   const t = ui[lang];
   const alt = other(lang);
-  const fullTitle = title ? `${title} · ${site.name}` : `${site.name}`;
+  const fullTitle = title ? `${title} · ${nameOf(lang)}` : `${nameOf(lang)}`;
   return `<!doctype html>
 <html lang="${t.htmlLang}">
 <head>
@@ -68,7 +69,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap footer">
     <p><a href="mailto:${site.email}">${site.email}</a> · <a href="${links.github}">github</a> · <a href="${links.linkedin}">linkedin</a></p>
-    <p>© ${site.year} ${site.name.toLowerCase()}</p>
+    <p>© ${site.year} ${nameOf(lang).toLowerCase()}</p>
   </div>
 </footer>
 </body>
@@ -181,12 +182,9 @@ function aboutPage(lang) {
   const body = `
 <section class="wrap hero hero-sm">
   <p class="mono muted"><span class="accent">$</span> ${c.cmd}</p>
-  <h1>${site.name}</h1>
+  <h1>${nameOf(lang)}</h1>
   <p class="lead">${c.headline}</p>
   <p class="mono muted small">${c.location} · <a href="mailto:${site.email}">${site.email}</a> · <a href="${links.linkedin}">linkedin</a> · <a href="${links.github}">github</a></p>
-  <div class="actions no-print">
-    <button class="btn btn-ghost" type="button" onclick="window.print()">${c.printLabel}</button>
-  </div>
 </section>
 
 <section class="wrap cv">

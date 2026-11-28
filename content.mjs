@@ -3,7 +3,8 @@
 
 export const site = {
   domain: 'https://faikkobakoglu.com',
-  name: 'Faik Kobakoğlu',
+  name: 'Faik Kobakoğlu',     // Türkçe sayfalar
+  nameEn: 'Faik Kobakoglu',   // İngilizce sayfalar
   email: 'hello@faikkobakoglu.com', // Cloudflare Email Routing ile Gmail'e yönlenecek
   github: 'https://github.com/faikkobakoglu',
   year: 2026,
@@ -17,7 +18,7 @@ export const ui = {
     nav: { projects: 'projects', about: 'about', contact: 'contact' },
     langName: 'English',
     heroCmd: 'whoami',
-    heroTitle: 'Faik Kobakoğlu. <span class="accent">Chemist</span>, app developer, maker.',
+    heroTitle: 'Faik Kobakoglu. <span class="accent">Chemist</span>, app developer, maker.',
     heroText: 'From analytical instruments to mobile apps, from CAD drawings to 3D prints — I share what I build here, along with how I built it.',
     ctaProjects: 'See projects',
     ctaContact: 'Get in touch',
