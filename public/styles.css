@@ -115,3 +115,39 @@ h2 { font-size: 36px; font-weight: 700; }
   .lang { margin-left: 0; padding-left: 0; border-left: 0; }
   .nav-links a { padding-inline: 8px; }
 }
+
+/* about / cv */
+button.btn { font: inherit; font-weight: 600; cursor: pointer; background: transparent; }
+.cv { display: flex; flex-direction: column; gap: 56px; padding-bottom: 88px; }
+.cv > * { max-width: 920px; }
+.cv-block { display: flex; flex-direction: column; gap: 20px; }
+.cv-summary { font-size: 18px; line-height: 1.7; color: var(--soft); }
+.cv-item { display: flex; flex-direction: column; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.cv-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.cv-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+.cv-item-head h3 { font-size: 20px; }
+.cv-item-head h3 a { color: var(--text); text-decoration: none; }
+.cv-item-head h3 a:hover { color: var(--accent); }
+.cv ul { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--soft); }
+.cv li strong { color: var(--text); font-weight: 600; }
+.cv-skills { display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: 12px 24px; margin: 0; }
+.cv-skills dt { color: var(--accent); font-size: 14px; padding-top: 2px; }
+.cv-skills dd { margin: 0; color: var(--soft); }
+@media (max-width: 560px) { .cv-skills { grid-template-columns: 1fr; gap: 4px; } .cv-skills dd { margin-bottom: 12px; } }
+
+/* yazdırma / PDF: beyaz kâğıt, sade */
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff; color: #111; font-size: 11pt; }
+  .site-header, .site-footer, .no-print { display: none !important; }
+  .hero, .hero-sm { padding: 0 0 12px; gap: 6px; }
+  .hero h1 { font-size: 26pt; }
+  .lead, .cv-summary, .cv ul, .cv-skills dd, .muted, .hero .muted { color: #333 !important; }
+  .accent, .cv-skills dt { color: #0369A1 !important; }
+  a { color: #111; text-decoration: none; }
+  .cv { gap: 18px; padding: 0; max-width: none; }
+  .cv-item { border-color: #ddd; break-inside: avoid; }
+  .cv-item-head h3, .cv-item-head h3 a { color: #111; font-size: 13pt; }
+  .cv li strong { color: #111; }
+  .wrap { padding-inline: 0; max-width: none; }
+}
