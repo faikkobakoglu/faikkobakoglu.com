@@ -151,3 +151,4 @@ button.btn { font: inherit; font-weight: 600; cursor: pointer; background: trans
   .cv li strong { color: #111; }
   .wrap { padding-inline: 0; max-width: none; }
 }
+.hero-name { display: block; }
