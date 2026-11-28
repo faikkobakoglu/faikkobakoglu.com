@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site, ui, projects } from './content.mjs';
+import { cv, links } from './cv.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
@@ -51,7 +52,7 @@ function layout({ lang, path, title, description, body }) {
     <a class="brand" href="${url(lang, '/')}"><span class="accent">~/</span>faikkobakoglu</a>
     <div class="nav-links">
       <a href="${url(lang, '/')}#projects">/${t.nav.projects}</a>
-      <a href="${url(lang, '/')}#about">/${t.nav.about}</a>
+      <a href="${url(lang, '/about/')}">/${t.nav.about}</a>
       <a href="${url(lang, '/')}#contact">/${t.nav.contact}</a>
       <span class="lang" aria-label="Language">
         <a href="${url(lang, path)}" aria-current="true" lang="${lang}">${lang}</a>
@@ -66,7 +67,7 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap footer">
-    <p><a href="mailto:${site.email}">${site.email}</a> · <a href="${site.github}">github</a></p>
+    <p><a href="mailto:${site.email}">${site.email}</a> · <a href="${links.github}">github</a> · <a href="${links.linkedin}">linkedin</a></p>
     <p>© ${site.year} ${site.name.toLowerCase()}</p>
   </div>
 </footer>
@@ -125,6 +126,7 @@ ${rows}
     </div>
     <div class="prose">
       ${t.aboutText.map((x) => `<p>${x}</p>`).join('\n      ')}
+      <p><a class="mono" href="${url(lang, '/about/')}">${cv[lang].fullCv}</a></p>
     </div>
   </div>
 </section>
@@ -140,6 +142,71 @@ ${rows}
   </div>
 </section>`;
   return layout({ lang, path: '/', title: '', description: t.heroText, body });
+}
+
+
+function aboutPage(lang) {
+  const c = cv[lang];
+  const label = (k) => `<p class="mono accent small">// ${c.sections[k]}</p>`;
+  const exp = c.experience
+    .map(
+      (e) => `<div class="cv-item">
+      <div class="cv-item-head">
+        <h3>${e.role} <span class="muted">– ${e.org}</span></h3>
+        <span class="mono muted small">${e.period}</span>
+      </div>
+      <p class="muted small">${e.orgFull}</p>
+      <ul>${e.items.map((i) => `<li>${i}</li>`).join('')}</ul>
+    </div>`
+    )
+    .join('\n    ');
+  const proj = c.projects
+    .map(
+      (p) => `<div class="cv-item">
+      <div class="cv-item-head">
+        <h3>${p.href ? `<a href="${url(lang, p.href)}">${p.name}</a>` : p.name}</h3>
+        <span class="mono muted small">${p.meta}</span>
+      </div>
+      <ul>${p.items.map((i) => `<li>${i}</li>`).join('')}</ul>
+    </div>`
+    )
+    .join('\n    ');
+  const skills = c.skills.map(([k, v]) => `<dt class="mono">${k}</dt><dd>${v}</dd>`).join('\n      ');
+  const edu = c.education
+    .map(
+      ([d, s, y]) => `<div class="cv-item-head"><h3>${d} <span class="muted">– ${s}</span></h3><span class="mono muted small">${y}</span></div>`
+    )
+    .join('\n    ');
+
+  const body = `
+<section class="wrap hero hero-sm">
+  <p class="mono muted"><span class="accent">$</span> ${c.cmd}</p>
+  <h1>${site.name}</h1>
+  <p class="lead">${c.headline}</p>
+  <p class="mono muted small">${c.location} · <a href="mailto:${site.email}">${site.email}</a> · <a href="${links.linkedin}">linkedin</a> · <a href="${links.github}">github</a></p>
+  <div class="actions no-print">
+    <button class="btn btn-ghost" type="button" onclick="window.print()">${c.printLabel}</button>
+  </div>
+</section>
+
+<section class="wrap cv">
+  <div class="cv-block">${label('summary')}<p class="cv-summary">${c.summary}</p></div>
+  <div class="cv-block">${label('experience')}
+    ${exp}
+  </div>
+  <div class="cv-block">${label('projects')}
+    ${proj}
+  </div>
+  <div class="cv-block">${label('skills')}
+    <dl class="cv-skills">
+      ${skills}
+    </dl>
+  </div>
+  <div class="cv-block">${label('education')}
+    ${edu}
+  </div>
+</section>`;
+  return layout({ lang, path: '/about/', title: c.pageTitle, description: c.summary, body });
 }
 
 function projectPage(lang, p) {
@@ -244,7 +311,8 @@ cpSync(join(root, 'public'), out, { recursive: true });
 const pages = [];
 for (const lang of langs) {
   write(url(lang, '/'), home(lang));
-  pages.push(url(lang, '/'));
+  write(url(lang, '/about/'), aboutPage(lang));
+  pages.push(url(lang, '/'), url(lang, '/about/'));
   for (const p of live) {
     const base = `/projects/${p.slug}/`;
     write(url(lang, base), projectPage(lang, p));
