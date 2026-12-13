@@ -91,7 +91,7 @@ export const projects = [
       summary: 'A clean, fast player for your own M3U and Xtream playlists on iPhone, iPad and Apple TV. Collects no data.',
       tagline: 'Your playlists, on the big screen.',
       intro: 'fTV is a media player that lets you watch your own M3U and Xtream playlists on iPhone, iPad and Apple TV with a simple, fast interface.',
-      availability: 'On the App Store for iPhone, iPad, Mac and Apple TV. Try it free for 7 days, then pay once if you like it.',
+      availability: 'On the App Store for iPhone, iPad, Mac and Apple TV. An Android and Google TV version is in the works. Try it free for 7 days, then pay once if you like it.',
       features: [
         ['iPhone, iPad and Apple TV', 'One app, on all your devices.'],
         ['Picture in Picture and AirPlay', 'Keep watching while you do other things, or send the stream to the big screen.'],
@@ -108,7 +108,7 @@ export const projects = [
       summary: 'Kendi M3U ve Xtream listelerin için iPhone, iPad ve Apple TV’de sade ve hızlı bir oynatıcı. Veri toplamaz.',
       tagline: 'Listeleriniz, büyük ekranda.',
       intro: "fTV, kendi M3U ve Xtream oynatma listelerinizi iPhone, iPad ve Apple TV'de sade ve hızlı bir arayüzle izlemenizi sağlayan bir medya oynatıcıdır.",
-      availability: "iPhone, iPad, Mac ve Apple TV için App Store'da. 7 gün ücretsiz dene, beğenirsen tek seferlik öde.",
+      availability: "iPhone, iPad, Mac ve Apple TV için App Store'da. Android ve Google TV sürümü hazırlanıyor. 7 gün ücretsiz dene, beğenirsen tek seferlik öde.",
       features: [
         ['iPhone, iPad ve Apple TV', 'Tek uygulama, tüm cihazlarınızda.'],
         ['Picture in Picture ve AirPlay', 'Başka işler yaparken izlemeye devam edin, yayını büyük ekrana gönderin.'],
@@ -123,13 +123,13 @@ export const projects = [
     },
     // Gizlilik ve destek sayfaları (App Store linkleri bunlara gidecek)
     privacy: {
-      updated: { en: 'November 19, 2026', tr: '19 Kasım 2026' },
+      updated: { en: 'December 13, 2026', tr: '13 Aralık 2026' },
       en: [
         [null, 'fTV is a media player app developed by Faik Kobakoglu. This policy explains how fTV handles your data.'],
         ['Data collection', 'fTV does not collect personal data. No account is required to use the app, and it contains no analytics, advertising or tracking.'],
-        ['Data stored on your device', 'The sources you add (M3U links, Xtream Codes details), your favorites, watch progress and settings are stored only on your device. They are never sent to the developer or to third parties. Deleting the app deletes this data.'],
+        ['Data stored on your device', 'The sources you add (M3U links, Xtream Codes details), your favorites, watch progress and settings are stored only on your device. They are never sent to the developer or to third parties. Deleting the app deletes this data. On Android, if device backup is turned on, this data may be included in the Android backup in your own Google account; the developer has no access to it.'],
         ['Transfer over your home network', 'When you use “Add with phone”, source details are sent from your phone or computer directly to the device running fTV over your home network. They do not leave your network.'],
-        ['Purchases', 'The free trial and fTV Pro purchases are processed by Apple. fTV has no access to your payment details.'],
+        ['Purchases', 'The free trial and fTV Pro purchases are processed by the store you downloaded the app from (Apple App Store or Google Play). fTV has no access to your payment details.'],
         ['Content', 'fTV does not provide any streams, channels or content. Everything you play comes from sources you add yourself, and you are responsible for using those sources lawfully.'],
         ["Children's privacy", 'fTV is not directed at children and does not knowingly collect personal data from anyone.'],
         ['Changes', 'If this policy changes, the new version will be published on this page with an updated “Last updated” date.'],
@@ -138,9 +138,9 @@ export const projects = [
       tr: [
         [null, 'fTV, Faik Kobakoğlu tarafından geliştirilen bir medya oynatıcı uygulamasıdır. Bu politika, fTV\'nin verilerinizi nasıl ele aldığını açıklar.'],
         ['Toplanan veriler', 'fTV kişisel veri toplamaz. Uygulamayı kullanmak için hesap oluşturmanız gerekmez. Uygulamada analitik, reklam veya izleme aracı bulunmaz.'],
-        ['Cihazınızda saklanan veriler', 'Eklediğiniz kaynaklar (M3U bağlantıları, Xtream Codes bilgileri), favorileriniz, izleme ilerlemeniz ve ayarlarınız yalnızca cihazınızda saklanır. Bu bilgiler geliştiriciye veya üçüncü taraflara gönderilmez. Uygulamayı sildiğinizde bu veriler de silinir.'],
+        ['Cihazınızda saklanan veriler', 'Eklediğiniz kaynaklar (M3U bağlantıları, Xtream Codes bilgileri), favorileriniz, izleme ilerlemeniz ve ayarlarınız yalnızca cihazınızda saklanır. Bu bilgiler geliştiriciye veya üçüncü taraflara gönderilmez. Uygulamayı sildiğinizde bu veriler de silinir. Android\'de cihaz yedeklemesi açıksa bu veriler, Google hesabınızdaki Android yedeğine dahil olabilir; geliştirici bu yedeğe erişemez.'],
         ['Ev ağı üzerinden aktarım', '“Telefonla ekle” özelliğini kullandığınızda kaynak bilgileri telefonunuzdan veya bilgisayarınızdan ev ağınız üzerinden doğrudan fTV\'nin çalıştığı cihaza gönderilir. Bu bilgiler ağınızın dışına çıkmaz.'],
-        ['Satın almalar', 'Ücretsiz deneme ve fTV Pro satın alımları Apple tarafından işlenir. fTV ödeme bilgilerinize erişemez.'],
+        ['Satın almalar', 'Ücretsiz deneme ve fTV Pro satın alımları, uygulamayı indirdiğiniz mağaza (Apple App Store veya Google Play) tarafından işlenir. fTV ödeme bilgilerinize erişemez.'],
         ['İçerik', 'fTV herhangi bir yayın, kanal veya içerik sağlamaz. Oynatılan tüm içerik, kullanıcının kendi eklediği kaynaklardan gelir. Bu kaynakların yasal kullanımından kullanıcı sorumludur.'],
         ['Çocukların gizliliği', 'fTV çocuklara yönelik değildir ve hiçbir kullanıcıdan bilerek kişisel veri toplamaz.'],
         ['Değişiklikler', 'Bu politika güncellenirse yeni sürüm bu sayfada yayınlanır ve “Son güncelleme” tarihi değiştirilir.'],
@@ -158,7 +158,7 @@ export const projects = [
           ['Where is my data stored?', 'Your playlists and settings are stored only on your device. See the Privacy Policy for details.'],
         ],
         contactTitle: 'Contact us',
-        contactText: 'If you have a problem or a suggestion, send an email. If possible, include your device model and iOS/tvOS version.',
+        contactText: 'If you have a problem or a suggestion, send an email. If possible, include your device model and operating system version.',
       },
       tr: {
         intro: "fTV, M3U ve Xtream oynatma listelerini iPhone, iPad ve Apple TV'de izlemenizi sağlayan bir medya oynatıcıdır. Uygulama içerik sağlamaz; kullanmak için kendi oynatma listenizi eklemeniz gerekir.",
@@ -170,7 +170,7 @@ export const projects = [
           ['Verilerim nerede saklanıyor?', "Listeleriniz ve ayarlarınız yalnızca cihazınızda saklanır. Ayrıntılar için Gizlilik Politikası'na bakın."],
         ],
         contactTitle: 'Bize ulaşın',
-        contactText: 'Sorun yaşıyorsanız veya öneriniz varsa e-posta gönderin. Mümkünse cihaz modelinizi ve iOS/tvOS sürümünüzü belirtin.',
+        contactText: 'Sorun yaşıyorsanız veya öneriniz varsa e-posta gönderin. Mümkünse cihaz modelinizi ve işletim sistemi sürümünüzü belirtin.',
       },
     },
   },
